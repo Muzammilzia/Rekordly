@@ -5,9 +5,11 @@ import Label from "@/components/form/Label";
 import { appRoutes } from "@/constants/routes.constant";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "@/icons";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 export default function SignUpForm() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   return (
@@ -75,7 +77,10 @@ export default function SignUpForm() {
                 </span>
               </div>
             </div> */}
-            <form>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              router.push(appRoutes.SIGNIN)
+            }}>
               <div className="space-y-5">
                 {/* <!-- Company Name --> */}
                 <div>
